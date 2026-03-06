@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen Sakshi ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Parisienne&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ff0055;
+            --bg-dark: #050005;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        /* Deep Romantic Background */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(255, 0, 85, 0.15) 0%, transparent 80%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Glass Card */
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 420px;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 0, 85, 0.1);
+            transition: 0.5s;
+        }
+
+        h1 {
+            font-family: 'Parisienne', cursive;
+            font-size: 48px;
+            color: var(--accent);
+            margin: 0 0 15px 0;
+            text-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+        }
+
+        p {
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: #ffdce5;
+            min-height: 100px;
+        }
+
+        /* Buttons */
+        .btn-start {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-start:hover { transform: scale(1.05); box-shadow: 0 0 35px var(--accent); }
+
+        /* Animations */
+        .slide { display: none; }
+        .slide.active { display: block; animation: smoothReveal 1s ease-out forwards; }
+
+        @keyframes smoothReveal {
+            from { opacity: 0; transform: translateY(20px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        .kitty-box img {
+            width: 150px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 85, 0.3));
+        }
+
+        /* Floating Elements */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+            animation: floatUp var(--d) linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Typewriter Cursor */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--accent);
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body onclick="handleGlobalClick(event)">
+
+    <div class="overlay"></div>
+    <div id="particles-container"></div>
+
+    <div class="card">
+        <div id="startScreen">
+            <h1>Hey Gorgeous..</h1>
+            <p>I’ve been waiting to show you something as beautiful as you are. ❤️</p>
+            <button class="btn-start" onclick="initiate(event)">Begin the Magic</button>
+        </div>
+
+        <div class="slide" id="s1">
+            <div class="kitty-box">
+                <img src="https://media.tenor.com/Qq6qQ6RkR6UAAAAi/hello-kitty-birthday.gif">
+            </div>
+            <h1>Happy Birthday!</h1>
+            <p id="t1"></p>
+            <div class="footer-note">Tap to continue</div>
+        </div>
+
+        <div class="slide" id="s2">
+            <h1>10 Months of Us</h1>
+            <p id="t2"></p>
+            <div class="footer-note">Keep tapping..</div>
+        </div>
+
+        <div class="slide" id="s3">
+            <div class="kitty-box">
+                <img src="https://media.tenor.com/O6L1L787E30AAAAi/hello-kitty-cake.gif">
+            </div>
+            <h1>Forever Yours</h1>
+            <p id="t3"></p>
+            <div style="font-family:'Parisienne'; font-size:40px; color:var(--accent); margin-top:10px;">
+                Navneet ❤️ Sakshi
+            </div>
+        </div>
+    </div>
+
+    <audio id="loveTheme" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c0c61c7c7.mp3?filename=romantic-love-112199.mp3">
+    </audio>
+
+    <script>
+        let currentSlide = 0;
+        let isRunning = false;
+        const msg = [
+            "Aaj ka din sirf tumhara hai. Main kitna lucky hoon ki tum meri life mein ho. Tumhare har janamdin par main tumhare saath rehna chahta hoon. ✨",
+            "In 10 mahino mein tumne meri duniya badal di. Har nok-jhok, har hansi, aur har pal mujhe tumhare aur kareeb le aata hai. 💖",
+            "Dekho! Cake ready hai. Tum hamesha aise hi khush raho, hamesha meri Sakshi banke raho. I Love You to the moon and back! 🌸"
+        ];
+
+        function initiate(e) {
+            e.stopPropagation();
+            isRunning = true;
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('loveTheme').play();
+            showNextSlide();
+        }
+
+        function handleGlobalClick(e) {
+            if (!isRunning || currentSlide >= 3) return;
+            showNextSlide();
+            createHeart(e.clientX, e.clientY);
+        }
+
+        function showNextSlide() {
+            const slides = document.querySelectorAll('.slide');
+            if (currentSlide > 0) slides[currentSlide - 1].classList.remove('active');
+            
+            if (currentSlide < slides.length) {
+                slides[currentSlide].classList.add('active');
+                typeEffect(msg[currentSlide], `t${currentSlide + 1}`);
+                currentSlide++;
+            }
+        }
+
+        function typeEffect(text, id) {
+            let i = 0;
+            const el = document.getElementById(id);
+            el.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 40);
+                } else {
+                    el.innerHTML += '<span class="cursor">|</span>';
+                }
+            }
+            type();
+        }
+
+        // Floating Particles (Hearts & Petals)
+        function createParticle() {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const types = ['❤️', '💖', '🌸', '✨', '🌹'];
+            p.innerHTML = types[Math.floor(Math.random() * types.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            const duration = Math.random() * 3 + 4;
+            p.style.setProperty('--d', duration + 's');
+            document.getElementById('particles-container').appendChild(p);
+            setTimeout(() => p.remove(), duration * 1000);
+        }
+        setInterval(createParticle, 400);
+
+        function createHeart(x, y) {
+            const h = document.createElement('div');
+            h.innerHTML = '❤️';
+            h.style.position = 'fixed';
+            h.style.left = x + 'px';
+            h.style.top = y + 'px';
+            h.style.fontSize = '30px';
+            h.style.pointerEvents = 'none';
+            h.style.transition = '2s';
+            h.style.zIndex = '100';
+            document.body.appendChild(h);
+            setTimeout(() => {
+                h.style.transform = `translateY(-200px) scale(3)`;
+                h.style.opacity = '0';
+            }, 50);
+            setTimeout(() => h.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
